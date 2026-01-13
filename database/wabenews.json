@@ -1,0 +1,17 @@
+const fs = require('fs');
+const path = './database/wabenews.json';
+
+// ডেটা সেভ করার ফাংশন
+function saveNews(data) {
+    fs.writeFileSync(path, JSON.stringify(data, null, 2));
+    console.log("ᑕᏦ ᎬᏒᏒᎾᏒ ✘ᎷᎠ: Data saved successfully!");
+}
+
+// ডেটা পড়ার ফাংশন
+function getNews() {
+    if (!fs.existsSync(path)) return [];
+    const data = fs.readFileSync(path);
+    return JSON.parse(data);
+}
+
+module.exports = { saveNews, getNews };
